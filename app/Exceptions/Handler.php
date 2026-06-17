@@ -4,6 +4,9 @@ namespace SisArchivos\Exceptions;
 
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Facades\Log;
 
 class Handler extends ExceptionHandler
 {
@@ -48,6 +51,26 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception instanceof ModelNotFoundException) {
+            $model = class_basename($exception->getModel());
+            Log::warning("Model not found: {$model}");
+
+            if ($request->expectsJson()) {
+                return response()->json(['error' => "Recurso {$model} no encontrado."], 404);
+            }
+
+            return redirect()->back()
+                ->with('error', "El registro de {$model} solicitado no fue encontrado.");
+        }
+
+        if ($exception instanceof NotFoundHttpException) {
+            if ($request->expectsJson()) {
+                return response()->json(['error' => 'La ruta solicitada no existe.'], 404);
+            }
+
+            return response()->view('errors.404', [], 404);
+        }
+
         return parent::render($request, $exception);
     }
 }
