@@ -22,5 +22,6 @@ class Personeria extends Model
   		];
 
   	protected $guarded =[
+  		'idpersoneria'
   		];
 }

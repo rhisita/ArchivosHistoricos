@@ -19,7 +19,7 @@ class PersoneriaController extends Controller
 {
     public function __construct()
     {
-
+        $this->middleware('auth');
     }
     /**
      * Display a listing of the resource.
@@ -81,8 +81,10 @@ class PersoneriaController extends Controller
         if(Input::hasFile('archivo'))
         {
             $file=Input::file('archivo');
-            $file->move(public_path().'/archivos/personerias',$file->getClientOriginalName());
-            $personeria->archivo=$file->getClientOriginalName();
+            $extension = $file->getClientOriginalExtension();
+            $safeName = uniqid('personeria_', true) . '.' . $extension;
+            $file->move(public_path().'/archivos/personerias', $safeName);
+            $personeria->archivo=$safeName;
         }
        
         
@@ -143,8 +145,10 @@ class PersoneriaController extends Controller
         if(Input::hasFile('archivo'))
         {
             $file=Input::file('archivo');
-            $file->move(public_path().'/archivos/personerias',$file->getClientOriginalName());
-            $personeria->archivo=$file->getClientOriginalName();
+            $extension = $file->getClientOriginalExtension();
+            $safeName = uniqid('personeria_', true) . '.' . $extension;
+            $file->move(public_path().'/archivos/personerias', $safeName);
+            $personeria->archivo=$safeName;
         }
         $personeria->update();
         return redirect::to('archivos/personeria');

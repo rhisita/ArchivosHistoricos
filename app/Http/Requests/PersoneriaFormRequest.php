@@ -26,7 +26,7 @@ class PersoneriaFormRequest extends FormRequest
         return [
           'hoja_ruta' =>'required|max:50',
           'nombre' =>'required|max:100',
-          'fecha_creacion',
+          'fecha_creacion' =>'required|date',
           'representante_legal' =>'required|max:50',
           'institucion_solicitante' =>'required|max:100',
           'domicilio' =>'required|max:50',
