@@ -17,34 +17,14 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ asset('bower_components/AdminLTE/dist/css/AdminLTE.min.css')}}">
   <!-- Estrellas -->
-  <link rel="stylesheet" href="{{ asset('bower_components/AdminLTE/bootstrap/css/ec-stars-wrapper.css')}}">  
+  <link rel="stylesheet" href="{{ asset('bower_components/AdminLTE/bootstrap/css/ec-stars-wrapper.css')}}">
   <!-- datepicker -->
   <link rel="stylesheet" href="{{ asset('bower_components/AdminLTE/plugins/datepicker/datepicker3.css')}}">
-
-  <!-- AdminLTE Skins. We have chosen the skin-blue for this starter
-        page. However, you can choose any other skin. Make sure you
-        apply the skin class to the body tag so the changes take effect.
-  -->
+  <!-- AdminLTE Skin -->
   <link rel="stylesheet" href="{{ asset('bower_components/AdminLTE/dist/css/skins/skin-blue.min.css')}}">
 
-
-
-
-
-
-    <!-- Tell the browser to be responsive to screen width -->
-    <!-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> -->
-    <!-- Bootstrap 3.3.5 -->
-    <link rel="stylesheet" href="{{asset('css/bootstrap.min.css')}}">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="{{asset('css/font-awesome.css')}}">
-    <!-- Theme style -->
-    <link rel="stylesheet" href="{{asset('css/AdminLTE.min.css')}}">
-    <!-- AdminLTE Skins. Choose a skin from the css/skins
-         folder instead of downloading all of them to reduce the load. -->
-    <link rel="stylesheet" href="{{asset('css/_all-skins.min.css')}}">
-    <link rel="apple-touch-icon" href="{{asset('img/apple-touch-icon.png')}}">
-    <link rel="shortcut icon" href="{{asset('img/favicon.ico')}}">
+  <link rel="apple-touch-icon" href="{{asset('img/apple-touch-icon.png')}}">
+  <link rel="shortcut icon" href="{{asset('img/favicon.ico')}}">
 
   </head>
   <body class="hold-transition skin-blue sidebar-mini">
@@ -69,8 +49,6 @@
           <!-- Navbar Right Menu -->
           <div class="navbar-custom-menu">
             <ul class="nav navbar-nav">
-              <!-- Messages: style can be found in dropdown.less-->
-              
               <!-- User Account: style can be found in dropdown.less -->
               <li class="dropdown user user-menu">
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
@@ -146,29 +124,6 @@
               </ul>
             </li>
             
-           <!--  <li class="treeview">
-              <a href="#">
-                <i class="fa fa-th"></i>
-                <span>Compras</span>
-                 <i class="fa fa-angle-left pull-right"></i>
-              </a>
-              <ul class="treeview-menu">
-                <li><a href="compras/ingreso"><i class="fa fa-circle-o"></i> Ingresos</a></li>
-                <li><a href="compras/proveedor"><i class="fa fa-circle-o"></i> Proveedores</a></li>
-              </ul>
-            </li> -->
-            <!-- <li class="treeview">
-              <a href="#">
-                <i class="fa fa-shopping-cart"></i>
-                <span>Ventas</span>
-                 <i class="fa fa-angle-left pull-right"></i>
-              </a>
-              <ul class="treeview-menu">
-                <li><a href="ventas/venta"><i class="fa fa-circle-o"></i> Ventas</a></li>
-                <li><a href="{{url('personas/cliente')}}"><i class="fa fa-circle-o"></i> Clientes</a></li>
-              </ul>
-            </li> -->
-                       
             <li class="treeview">
               <a href="#">
                 <i class="fa fa-user-plus"></i> <span>Acceso</span>
@@ -243,28 +198,17 @@
       </footer>
 
       
-    <!-- jQuery 2.1.4 -->
-   {{--  <script src="{{asset('js/jQuery-2.1.4.min.js')}}"></script> --}}
-    <!-- Bootstrap 3.3.5 -->
-    <script src="{{asset('js/bootstrap.min.js')}}"></script>
+    <!-- jQuery 2.2.3 -->
+    <script src="{{ asset("bower_components/AdminLTE/plugins/jQuery/jquery-2.2.3.min.js")}}"></script>
+    <script src="{{ asset("bower_components/AdminLTE/plugins/jQueryUI/jquery-ui.min.js")}}"></script>
+    <!-- Bootstrap 3.3.6 -->
+    <script src="{{ asset("bower_components/AdminLTE/bootstrap/js/bootstrap.min.js")}}"></script>
+    <script src="{{ asset("bower_components/AdminLTE/plugins/datepicker/bootstrap-datepicker.js")}}"></script>
+    <script src="{{ asset("bower_components/AdminLTE/plugins/datatables/jquery.dataTables.min.js")}}"></script>
+    <script src="{{ asset("bower_components/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js")}}"></script>
     <!-- AdminLTE App -->
-    <script src="{{asset('js/app.min.js')}}"></script>
-
-          <!-- ./wrapper -->
-
-      <!-- REQUIRED JS SCRIPTS -->
-
-      <!-- jQuery 2.2.3 -->
-      <script src="{{ asset("bower_components/AdminLTE/plugins/jQuery/jquery-2.2.3.min.js")}}"></script>
-      <script src="{{ asset("bower_components/AdminLTE/plugins/jQueryUI/jquery-ui.min.js")}}"></script>
-      <!-- Bootstrap 3.3.6 -->
-      <script src="{{ asset("bower_components/AdminLTE/bootstrap/js/bootstrap.min.js")}}"></script>
-      <script src="{{ asset("bower_components/AdminLTE/plugins/datepicker/bootstrap-datepicker.js")}}"></script>
-      <script src="{{ asset("bower_components/AdminLTE/plugins/datatables/jquery.dataTables.min.js")}}"></script>
-      <script src="{{ asset("bower_components/AdminLTE/plugins/datatables/dataTables.bootstrap.min.js")}}"></script>
-      <!-- AdminLTE App -->
-      <script src="{{ asset("bower_components/AdminLTE/dist/js/app.min.js")}}"></script>
-       @yield('scripts')
+    <script src="{{ asset("bower_components/AdminLTE/dist/js/app.min.js")}}"></script>
+     @yield('scripts')
 
     
   </body>
